@@ -1,0 +1,403 @@
+
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shahd.dev · Flutter Developer</title>
+  <!-- Tailwind via CDN + base styles -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome Icons (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <style>
+    /* Glassmorphism, neon glow, micro-interactions, custom scroll */
+    @import url('https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap');
+    * { font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
+    body {
+      background: #0b0e14;
+      color: #eef2f8;
+      overflow-x: hidden;
+    }
+    .glass-card {
+      background: rgba(20, 30, 45, 0.45);
+      backdrop-filter: blur(8px) saturate(180%);
+      -webkit-backdrop-filter: blur(8px) saturate(180%);
+      border: 1px solid rgba(0, 255, 255, 0.15);
+      box-shadow: 0 12px 40px -8px rgba(0,0,0,0.6);
+    }
+    .glow-border {
+      box-shadow: 0 0 18px rgba(0, 255, 255, 0.25), 0 0 6px rgba(0, 200, 255, 0.3);
+    }
+    .neon-cyan {
+      color: #7ae8ff;
+      text-shadow: 0 0 12px rgba(0, 255, 255, 0.5);
+    }
+    .neon-cyan-bg {
+      background: #7ae8ff;
+      box-shadow: 0 0 20px #00d4ff66;
+    }
+    .hover-glow:hover {
+      box-shadow: 0 0 24px #00d4ff66, 0 0 6px #00ccff;
+      transition: 0.25s ease;
+    }
+    .hover-scale {
+      transition: transform 0.25s ease, box-shadow 0.2s;
+    }
+    .hover-scale:hover {
+      transform: scale(1.02);
+    }
+    .section-title {
+      letter-spacing: -0.02em;
+      border-left: 5px solid #7ae8ff;
+      padding-left: 1rem;
+    }
+    .skill-badge {
+      background: rgba(0, 200, 255, 0.08);
+      border: 1px solid #7ae8ff33;
+      backdrop-filter: blur(2px);
+      transition: 0.2s;
+    }
+    .skill-badge:hover {
+      background: rgba(0, 210, 255, 0.15);
+      border-color: #7ae8ffaa;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px #00ccff22;
+    }
+    .project-card {
+      background: rgba(14, 22, 36, 0.7);
+      backdrop-filter: blur(4px);
+      border: 1px solid #2a4055;
+      transition: 0.25s;
+    }
+    .project-card:hover {
+      border-color: #7ae8ff88;
+      box-shadow: 0 8px 30px -6px #00bbff33;
+    }
+    .mobile-mock {
+      border-radius: 28px;
+      background: #1a2533;
+      padding: 10px 6px;
+      box-shadow: 0 20px 40px -12px #000000cc, 0 0 0 1px #3e5a70 inset;
+    }
+    input, textarea {
+      background: #121b26;
+      border: 1px solid #2d4055;
+      color: #eef2f8;
+      transition: 0.2s;
+    }
+    input:focus, textarea:focus {
+      border-color: #7ae8ff;
+      box-shadow: 0 0 0 3px #7ae8ff33;
+      outline: none;
+      background: #0f1a26;
+    }
+    .btn-primary {
+      background: #7ae8ff;
+      color: #0b0e14;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+    .btn-primary:hover {
+      background: #a8f0ff;
+      box-shadow: 0 0 24px #00d4ffaa;
+      transform: scale(1.02);
+    }
+    .btn-outline {
+      border: 1.5px solid #7ae8ff;
+      color: #7ae8ff;
+      transition: 0.2s;
+    }
+    .btn-outline:hover {
+      background: #7ae8ff15;
+      box-shadow: 0 0 20px #00ccff33;
+      transform: scale(1.02);
+    }
+    .profile-frame {
+      border-radius: 50%;
+      padding: 6px;
+      background: linear-gradient(135deg, #7ae8ff, #0066ff, #7ae8ff);
+      background-size: 300% 300%;
+      animation: aurora 6s ease infinite;
+      box-shadow: 0 0 40px #00a6ff55;
+    }
+    @keyframes aurora {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .profile-frame img {
+      border-radius: 50%;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border: 3px solid #0b0e14;
+    }
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #141f2b; }
+    ::-webkit-scrollbar-thumb { background: #2a4a66; border-radius: 20px; }
+    ::-webkit-scrollbar-thumb:hover { background: #7ae8ff88; }
+    .animate-float {
+      animation: floatY 6s infinite alternate ease-in-out;
+    }
+    @keyframes floatY {
+      0% { transform: translateY(0px); }
+      100% { transform: translateY(-14px); }
+    }
+    .glow-pulse {
+      animation: pulseGlow 3s infinite;
+    }
+    @keyframes pulseGlow {
+      0% { opacity: 0.7; }
+      50% { opacity: 1; text-shadow: 0 0 24px #7ae8ff; }
+      100% { opacity: 0.7; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="fixed top-0 left-0 w-full z-50 glass-card border-b border-cyan-500/20 py-3 px-6 md:px-12 backdrop-blur-xl">
+    <div class="max-w-7xl mx-auto flex justify-between items-center">
+      <span class="text-2xl font-extrabold tracking-tight text-white"><span class="neon-cyan">Shahd</span>.dev</span>
+      <div class="hidden md:flex items-center gap-8 text-sm font-medium">
+        <a href="#about" class="hover:text-cyan-300 transition">About</a>
+        <a href="#skills" class="hover:text-cyan-300 transition">Skills</a>
+        <a href="#projects" class="hover:text-cyan-300 transition">Projects</a>
+        <a href="#experience" class="hover:text-cyan-300 transition">Experience</a>
+        <a href="#contact" class="hover:text-cyan-300 transition">Contact</a>
+        <a href="#" class="btn-primary px-5 py-2 rounded-full text-sm font-semibold shadow-lg shadow-cyan-500/20"><i class="fas fa-file-pdf mr-2"></i>Download CV</a>
+      </div>
+      <!-- mobile toggle (simple) -->
+      <div class="md:hidden flex items-center gap-3">
+        <a href="#" class="btn-primary px-4 py-1.5 rounded-full text-xs font-semibold"><i class="fas fa-file-pdf mr-1"></i>CV</a>
+        <button id="menuToggle" class="text-2xl text-cyan-300"><i class="fas fa-bars"></i></button>
+      </div>
+    </div>
+    <!-- mobile dropdown (hidden by default) -->
+    <div id="mobileMenu" class="md:hidden hidden flex-col gap-4 mt-4 pb-4 px-2 text-center bg-[#0f1a26]/80 backdrop-blur-xl rounded-2xl border border-cyan-500/20">
+      <a href="#about" class="hover:text-cyan-300 py-1">About</a>
+      <a href="#skills" class="hover:text-cyan-300 py-1">Skills</a>
+      <a href="#projects" class="hover:text-cyan-300 py-1">Projects</a>
+      <a href="#experience" class="hover:text-cyan-300 py-1">Experience</a>
+      <a href="#contact" class="hover:text-cyan-300 py-1">Contact</a>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section id="hero" class="min-h-screen flex items-center pt-28 px-6 md:px-16 max-w-7xl mx-auto relative">
+    <div class="grid md:grid-cols-2 gap-12 items-center w-full">
+      <div class="space-y-6">
+        <div class="text-sm font-semibold text-cyan-300 tracking-widest"><i class="fas fa-code mr-2"></i>FLUTTER · DART</div>
+        <h1 class="text-4xl md:text-6xl font-extrabold leading-tight">Hello, I'm <span class="neon-cyan">Shahd Mohamed</span> 👋</h1>
+        <h2 class="text-2xl md:text-3xl font-medium text-cyan-200/90 glow-pulse">Flutter Developer & Mobile App Specialist</h2>
+        <p class="text-gray-300 text-lg max-w-xl leading-relaxed">Crafting high-performance, cross-platform mobile experiences with clean architecture, <span class="text-cyan-300">Bloc</span> state management, and pixel-perfect UIs.</p>
+        <div class="flex flex-wrap gap-4 pt-3">
+          <a href="#projects" class="btn-primary px-8 py-3.5 rounded-full text-base font-semibold shadow-xl shadow-cyan-500/30 flex items-center gap-2"><i class="fas fa-rocket"></i> Explore Work</a>
+          <a href="#contact" class="btn-outline px-8 py-3.5 rounded-full text-base font-semibold flex items-center gap-2"><i class="fas fa-paper-plane"></i> Get in Touch</a>
+        </div>
+      </div>
+      <div class="flex justify-center md:justify-end">
+        <div class="profile-frame w-60 h-60 md:w-80 md:h-80 animate-float">
+          <img src="https://ui-avatars.com/api/?name=Shahd+Mohamed&background=0D1117&color=7ae8ff&size=300&bold=true" alt="Shahd Mohamed" />
+        </div>
+      </div>
+    </div>
+    <!-- decorative glow -->
+    <div class="absolute -z-10 top-1/3 right-0 w-96 h-96 bg-cyan-500/10 blur-[120px] rounded-full"></div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="py-24 px-6 md:px-16 max-w-7xl mx-auto">
+    <div class="glass-card p-8 md:p-14 rounded-3xl hover-scale">
+      <h2 class="section-title text-4xl font-bold mb-6"><span class="neon-cyan">About</span> Me</h2>
+      <div class="grid md:grid-cols-5 gap-8">
+        <div class="md:col-span-3 space-y-4 text-gray-200 text-base leading-relaxed">
+          <p>Passionate <span class="text-cyan-300 font-semibold">Flutter & Dart</span> developer with a strong drive for building scalable, beautiful mobile apps. I believe in writing clean, maintainable code and embracing modern state management like <span class="text-cyan-300">Bloc/Cubit</span> and <span class="text-cyan-300">Provider</span>.</p>
+          <p>From solving complex UI challenges to integrating Firebase and REST APIs, I deliver robust cross-platform solutions. I thrive in collaborative environments and constantly explore new architectural patterns to elevate user experience.</p>
+          <div class="flex gap-6 pt-3 text-sm text-cyan-200/70">
+            <span><i class="fas fa-check-circle text-cyan-400 mr-1"></i> Clean Architecture</span>
+            <span><i class="fas fa-check-circle text-cyan-400 mr-1"></i> OOP & SOLID</span>
+            <span><i class="fas fa-check-circle text-cyan-400 mr-1"></i> Agile Workflow</span>
+          </div>
+        </div>
+        <div class="md:col-span-2 flex flex-col items-center justify-center bg-cyan-950/20 p-6 rounded-2xl border border-cyan-500/10">
+          <i class="fas fa-mobile-alt text-6xl text-cyan-300 mb-4"></i>
+          <span class="text-lg font-medium">2+ years of Flutter craft</span>
+          <span class="text-sm text-gray-400">10+ apps · 3 production</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills" class="py-16 px-6 md:px-16 max-w-7xl mx-auto">
+    <h2 class="section-title text-4xl font-bold mb-12"><span class="neon-cyan">Technical</span> Skills</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 auto-rows-min">
+      <!-- Mobile Core -->
+      <div class="glass-card p-6 rounded-2xl skill-badge">
+        <h3 class="text-cyan-300 font-bold text-lg flex items-center gap-2"><i class="fas fa-mobile-alt"></i> Mobile Core</h3>
+        <div class="flex flex-wrap gap-2 mt-3"><span class="bg-cyan-900/30 px-4 py-1.5 rounded-full text-sm border border-cyan-400/20">Flutter</span><span class="bg-cyan-900/30 px-4 py-1.5 rounded-full text-sm border border-cyan-400/20">Dart</span></div>
+      </div>
+      <!-- State Management -->
+      <div class="glass-card p-6 rounded-2xl skill-badge">
+        <h3 class="text-cyan-300 font-bold text-lg flex items-center gap-2"><i class="fas fa-layer-group"></i> State Management</h3>
+        <div class="flex flex-wrap gap-2 mt-3"><span class="bg-cyan-900/30 px-4 py-1.5 rounded-full text-sm border border-cyan-400/20">Provider</span><span class="bg-cyan-900/30 px-4 py-1.5 rounded-full text-sm border border-cyan-400/20">Bloc / Cubit</span></div>
+      </div>
+      <!-- Backend & APIs -->
+      <div class="glass-card p-6 rounded-2xl skill-badge">
+        <h3 class="text-cyan-300 font-bold text-lg flex items-center gap-2"><i class="fas fa-cloud"></i> Backend & APIs</h3>
+        <div class="flex flex-wrap gap-2 mt-3"><span class="bg-cyan-900/30 px-4 py-1.5 rounded-full text-sm border border-cyan-400/20">REST APIs</span><span class="bg-cyan-900/30 px-4 py-1.5 rounded-full text-sm border border-cyan-400/20">Firebase</span><span class="bg-cyan-900/30 px-4 py-1.5 rounded-full text-sm border border-cyan-400/20">Cloud Firestore</span></div>
+      </div>
+      <!-- Architecture -->
+      <div class="glass-card p-6 rounded-2xl skill-badge">
+        <h3 class="text-cyan-300 font-bold text-lg flex items-center gap-2"><i class="fas fa-project-diagram"></i> Architecture</h3>
+        <div class="flex flex-wrap gap-2 mt-3"><span class="bg-cyan-900/30 px-4 py-1.5 rounded-full text-sm border border-cyan-400/20">Clean Architecture</span><span class="bg-cyan-900/30 px-4 py-1.5 rounded-full text-sm border border-cyan-400/20">OOP</span><span class="bg-cyan-900/30 px-4 py-1.5 rounded-full text-sm border border-cyan-400/20">MVC</span></div>
+      </div>
+      <!-- Tools -->
+      <div class="glass-card p-6 rounded-2xl skill-badge">
+        <h3 class="text-cyan-300 font-bold text-lg flex items-center gap-2"><i class="fas fa-tools"></i> Tools & Env</h3>
+        <div class="flex flex-wrap gap-2 mt-3"><span class="bg-cyan-900/30 px-4 py-1.5 rounded-full text-sm border border-cyan-400/20">Git</span><span class="bg-cyan-900/30 px-4 py-1.5 rounded-full text-sm border border-cyan-400/20">GitHub</span><span class="bg-cyan-900/30 px-4 py-1.5 rounded-full text-sm border border-cyan-400/20">Android Studio</span><span class="bg-cyan-900/30 px-4 py-1.5 rounded-full text-sm border border-cyan-400/20">VS Code</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects" class="py-20 px-6 md:px-16 max-w-7xl mx-auto">
+    <h2 class="section-title text-4xl font-bold mb-12"><span class="neon-cyan">Projects</span></h2>
+    <div class="grid md:grid-cols-3 gap-8">
+      <!-- Project 1 -->
+      <div class="project-card rounded-3xl p-6 flex flex-col hover-glow">
+        <div class="mobile-mock mb-5 bg-gradient-to-br from-[#131f2b] to-[#0a131c]">
+          <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=400&h=600&fit=crop&crop=center" alt="E-Commerce App" class="rounded-2xl w-full h-48 object-cover border border-cyan-400/10" />
+        </div>
+        <h3 class="text-2xl font-bold text-white">UrbanShop</h3>
+        <p class="text-gray-300 text-sm mt-1">E-Commerce mobile experience with real-time inventory, cart, and secure checkout.</p>
+        <ul class="text-xs text-gray-400 space-y-1 mt-3 list-disc pl-4">
+          <li>Bloc state management & clean architecture</li>
+          <li>Firebase Auth + Cloud Firestore</li>
+          <li>Stripe payment integration</li>
+        </ul>
+        <div class="flex flex-wrap gap-2 mt-3">
+          <span class="bg-cyan-800/20 px-3 py-1 rounded-full text-[10px] border border-cyan-400/30">Flutter</span>
+          <span class="bg-cyan-800/20 px-3 py-1 rounded-full text-[10px] border border-cyan-400/30">Bloc</span>
+          <span class="bg-cyan-800/20 px-3 py-1 rounded-full text-[10px] border border-cyan-400/30">Firebase</span>
+        </div>
+        <div class="flex gap-3 mt-5">
+          <a href="#" class="btn-outline px-4 py-1.5 rounded-full text-xs font-semibold"><i class="fab fa-github mr-1"></i>GitHub</a>
+          <a href="#" class="btn-primary px-4 py-1.5 rounded-full text-xs font-semibold"><i class="fas fa-external-link-alt mr-1"></i>Live Demo</a>
+        </div>
+      </div>
+      <!-- Project 2 -->
+      <div class="project-card rounded-3xl p-6 flex flex-col hover-glow">
+        <div class="mobile-mock mb-5 bg-gradient-to-br from-[#131f2b] to-[#0a131c]">
+          <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=400&h=600&fit=crop&crop=center" alt="Task Manager" class="rounded-2xl w-full h-48 object-cover border border-cyan-400/10" />
+        </div>
+        <h3 class="text-2xl font-bold text-white">FlowTask</h3>
+        <p class="text-gray-300 text-sm mt-1">Smart task manager with AI-powered prioritization and team collaboration.</p>
+        <ul class="text-xs text-gray-400 space-y-1 mt-3 list-disc pl-4">
+          <li>Provider + MVVM architecture</li>
+          <li>Local storage & cloud sync</li>
+          <li>Push notifications & custom widgets</li>
+        </ul>
+        <div class="flex flex-wrap gap-2 mt-3">
+          <span class="bg-cyan-800/20 px-3 py-1 rounded-full text-[10px] border border-cyan-400/30">Flutter</span>
+          <span class="bg-cyan-800/20 px-3 py-1 rounded-full text-[10px] border border-cyan-400/30">Provider</span>
+          <span class="bg-cyan-800/20 px-3 py-1 rounded-full text-[10px] border border-cyan-400/30">SQLite</span>
+        </div>
+        <div class="flex gap-3 mt-5">
+          <a href="#" class="btn-outline px-4 py-1.5 rounded-full text-xs font-semibold"><i class="fab fa-github mr-1"></i>GitHub</a>
+          <a href="#" class="btn-primary px-4 py-1.5 rounded-full text-xs font-semibold"><i class="fas fa-external-link-alt mr-1"></i>Live Demo</a>
+        </div>
+      </div>
+      <!-- Project 3 -->
+      <div class="project-card rounded-3xl p-6 flex flex-col hover-glow">
+        <div class="mobile-mock mb-5 bg-gradient-to-br from-[#131f2b] to-[#0a131c]">
+          <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=400&h=600&fit=crop&crop=center" alt="Food Delivery" class="rounded-2xl w-full h-48 object-cover border border-cyan-400/10" />
+        </div>
+        <h3 class="text-2xl font-bold text-white">Nourish</h3>
+        <p class="text-gray-300 text-sm mt-1">Food donation & delivery platform connecting restaurants with local communities.</p>
+        <ul class="text-xs text-gray-400 space-y-1 mt-3 list-disc pl-4">
+          <li>Real-time tracking & maps</li>
+          <li>Cubit state + Firebase Auth</li>
+          <li>Responsive design & animations</li>
+        </ul>
+        <div class="flex flex-wrap gap-2 mt-3">
+          <span class="bg-cyan-800/20 px-3 py-1 rounded-full text-[10px] border border-cyan-400/30">Flutter</span>
+          <span class="bg-cyan-800/20 px-3 py-1 rounded-full text-[10px] border border-cyan-400/30">Cubit</span>
+          <span class="bg-cyan-800/20 px-3 py-1 rounded-full text-[10px] border border-cyan-400/30">Google Maps</span>
+        </div>
+        <div class="flex gap-3 mt-5">
+          <a href="#" class="btn-outline px-4 py-1.5 rounded-full text-xs font-semibold"><i class="fab fa-github mr-1"></i>GitHub</a>
+          <a href="#" class="btn-primary px-4 py-1.5 rounded-full text-xs font-semibold"><i class="fas fa-external-link-alt mr-1"></i>Live Demo</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience & Training -->
+  <section id="experience" class="py-16 px-6 md:px-16 max-w-7xl mx-auto">
+    <h2 class="section-title text-4xl font-bold mb-10"><span class="neon-cyan">Experience</span> & Training</h2>
+    <div class="glass-card p-8 md:p-12 rounded-3xl grid md:grid-cols-2 gap-10">
+      <div>
+        <h3 class="text-xl font-bold text-cyan-300 flex items-center gap-2"><i class="fas fa-briefcase"></i> Mobile Development</h3>
+        <ul class="mt-4 space-y-4 text-gray-200">
+          <li class="flex gap-3"><span class="text-cyan-300"><i class="fas fa-check-circle mt-1"></i></span> <div><span class="font-semibold">Flutter Intern</span> — Built cross-platform prototypes, implemented Bloc patterns, and optimized UI performance.</div></li>
+          <li class="flex gap-3"><span class="text-cyan-300"><i class="fas fa-code mt-1"></i></span> <div><span class="font-semibold">Software Engineering Workflows</span> — Git flow, code reviews, CI/CD basics, and agile collaboration.</div></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="text-xl font-bold text-cyan-300 flex items-center gap-2"><i class="fas fa-graduation-cap"></i> Training & Cert</h3>
+        <ul class="mt-4 space-y-4 text-gray-200">
+          <li class="flex gap-3"><span class="text-cyan-300"><i class="fas fa-certificate mt-1"></i></span> <div><span class="font-semibold">Flutter & Dart Bootcamp</span> — Advanced state management, clean architecture, and Firebase integration.</div></li>
+          <li class="flex gap-3"><span class="text-cyan-300"><i class="fas fa-users mt-1"></i></span> <div><span class="font-semibold">Collaborative Project Building</span> — Team-based development, pair programming, and sprint planning.</div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="py-20 px-6 md:px-16 max-w-7xl mx-auto">
+    <h2 class="section-title text-4xl font-bold mb-10"><span class="neon-cyan">Contact</span></h2>
+    <div class="grid md:grid-cols-2 gap-12">
+      <div class="glass-card p-8 rounded-3xl">
+        <h3 class="text-2xl font-bold mb-5">Let's build something <span class="neon-cyan">amazing</span></h3>
+        <form class="space-y-5">
+          <input type="text" placeholder="Your name" class="w-full px-5 py-3 rounded-xl bg-[#121b26] border border-cyan-500/20 focus:border-cyan-400" />
+          <input type="email" placeholder="Email address" class="w-full px-5 py-3 rounded-xl bg-[#121b26] border border-cyan-500/20 focus:border-cyan-400" />
+          <textarea rows="4" placeholder="Tell me about your project..." class="w-full px-5 py-3 rounded-xl bg-[#121b26] border border-cyan-500/20 focus:border-cyan-400"></textarea>
+          <button type="submit" class="btn-primary w-full py-4 rounded-xl text-lg font-semibold shadow-xl shadow-cyan-500/20"><i class="fas fa-paper-plane mr-2"></i>Send Message</button>
+        </form>
+      </div>
+      <div class="flex flex-col justify-center gap-8 glass-card p-8 rounded-3xl items-start">
+        <div class="flex items-center gap-5 text-xl"><i class="fas fa-envelope text-cyan-400 text-3xl w-12"></i> <span class="text-gray-200">shahd.mohamed@flutter.dev</span></div>
+        <div class="flex items-center gap-5 text-xl"><i class="fab fa-linkedin text-cyan-400 text-3xl w-12"></i> <span class="text-gray-200">linkedin.com/in/shahd-flutter</span></div>
+        <div class="flex items-center gap-5 text-xl"><i class="fab fa-github text-cyan-400 text-3xl w-12"></i> <span class="text-gray-200">github.com/shahd-dev</span></div>
+        <div class="flex gap-6 pt-4">
+          <a href="#" class="text-3xl text-cyan-300 hover:text-white transition"><i class="fab fa-github"></i></a>
+          <a href="#" class="text-3xl text-cyan-300 hover:text-white transition"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" class="text-3xl text-cyan-300 hover:text-white transition"><i class="fab fa-twitter"></i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="text-center py-8 border-t border-cyan-500/10 text-gray-400 text-sm">
+    <p>© 2026 <span class="neon-cyan font-semibold">Shahd.dev</span> — Built with Flutter & ❤️</p>
+  </footer>
+
+  <!-- mobile menu toggle -->
+  <script>
+    const toggle = document.getElementById('menuToggle');
+    const menu = document.getElementById('mobileMenu');
+    if (toggle && menu) {
+      toggle.addEventListener('click', () => {
+        menu.classList.toggle('hidden');
+      });
+    }
+  </script>
+</body>
+</html>
+```
